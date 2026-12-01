@@ -1,3 +1,4 @@
+import { useRef, type MouseEvent, type PointerEvent } from 'react';
 import { type MenuItem as MenuItemType, type CartItem } from '@/types';
 import { MenuItem } from './MenuItem';
 import { CategoryList } from './CategoryList';
@@ -9,11 +10,89 @@ type MenuSectionProps = {
   onPreviewImage: (item: MenuItemType) => void;
 };
 
+const SWIPE_DISTANCE = 64;
+const SWIPE_DIRECTION_RATIO = 1.25;
+
+type SwipeStart = {
+  pointerId: number;
+  x: number;
+  y: number;
+  shouldPreventClick: boolean;
+};
+
 export function MenuSection({ cart, onAddToCart, onPreviewImage }: MenuSectionProps) {
   const { selectedCategory, setSelectedCategory, visibleItems, availableCategories } = useMenu();
+  const swipeStartRef = useRef<SwipeStart | null>(null);
+  const preventClickRef = useRef(false);
+
+  const handlePointerDown = (event: PointerEvent<HTMLElement>) => {
+    const target = event.target as HTMLElement;
+
+    // La lista mantiene su desplazamiento horizontal propio.
+    if (target.closest('.category-list')) return;
+
+    swipeStartRef.current = {
+      pointerId: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      shouldPreventClick: Boolean(
+        target.closest('button, a, input, select, textarea, label'),
+      ),
+    };
+  };
+
+  const handlePointerUp = (event: PointerEvent<HTMLElement>) => {
+    const swipeStart = swipeStartRef.current;
+    swipeStartRef.current = null;
+
+    if (!swipeStart || swipeStart.pointerId !== event.pointerId) return;
+
+    const horizontalDistance = event.clientX - swipeStart.x;
+    const verticalDistance = event.clientY - swipeStart.y;
+    const isHorizontalSwipe =
+      Math.abs(horizontalDistance) >= SWIPE_DISTANCE &&
+      Math.abs(horizontalDistance) > Math.abs(verticalDistance) * SWIPE_DIRECTION_RATIO;
+
+    if (!isHorizontalSwipe) return;
+
+    // Evita que un deslizamiento active por accidente la foto o el botón Agregar.
+    if (swipeStart.shouldPreventClick) {
+      preventClickRef.current = true;
+      window.setTimeout(() => {
+        preventClickRef.current = false;
+      }, 0);
+    }
+
+    const currentIndex = availableCategories.indexOf(selectedCategory);
+    const nextIndex = horizontalDistance < 0 ? currentIndex + 1 : currentIndex - 1;
+    const nextCategory = availableCategories[nextIndex];
+
+    if (nextCategory) {
+      setSelectedCategory(nextCategory);
+    }
+  };
+
+  const handlePointerCancel = () => {
+    swipeStartRef.current = null;
+  };
+
+  const handleClickCapture = (event: MouseEvent<HTMLElement>) => {
+    if (!preventClickRef.current) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    preventClickRef.current = false;
+  };
 
   return (
-    <section className="menu-section" id="menu">
+    <section
+      className="menu-section"
+      id="menu"
+      onPointerDown={handlePointerDown}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={handlePointerCancel}
+      onClickCapture={handleClickCapture}
+    >
       <CategoryList
         categories={availableCategories}
         selectedCategory={selectedCategory}
