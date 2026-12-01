@@ -9,6 +9,7 @@ import { Header } from '@/components/Header';
 import { MobileCartBar } from '@/components/MobileCartBar';
 import { SiteFooter } from '@/components/SiteFooter';
 import { Toast, type ToastMessage } from '@/components/Toast';
+import { FestivalModal } from '@/components/FestivalModal';
 
 // Pages
 import { Home } from '@/pages/Home';
@@ -21,6 +22,13 @@ import { SuccessPanel } from '@/features/Success';
 
 import './index.css';
 
+function isPolloFestActive(date = new Date()) {
+  const start = new Date(2026, 10, 26, 0, 0, 0);
+  const end = new Date(2026, 11, 7, 23, 59, 59, 999);
+
+  return date >= start && date <= end;
+}
+
 function AppContent() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -29,6 +37,9 @@ function AppContent() {
   const [savedOrder, setSavedOrder] = useState<SavedOrder | null>(null);
   const [noteItem, setNoteItem] = useState<CartItem | null>(null);
   const [toast, setToast] = useState<ToastMessage | null>(null);
+  const [festivalModalOpen, setFestivalModalOpen] = useState(
+    () => location.pathname === '/' && isPolloFestActive(),
+  );
   const overlay = location.state?.overlay;
   const cartOpen = overlay === 'cart';
   const checkoutOpen = overlay === 'checkout';
@@ -55,6 +66,12 @@ function AppContent() {
     const timeout = window.setTimeout(() => setToast(null), 3600);
     return () => window.clearTimeout(timeout);
   }, [toast]);
+
+  useEffect(() => {
+    if (location.pathname === '/' && isPolloFestActive()) {
+      setFestivalModalOpen(true);
+    }
+  }, [location.pathname]);
 
   const openOverlay = (nextOverlay: 'cart' | 'checkout') => {
     const currentState =
@@ -188,6 +205,10 @@ function AppContent() {
         item={noteItem}
         onClose={() => setNoteItem(null)}
         onSave={handleSaveNote}
+      />
+      <FestivalModal
+        isOpen={location.pathname === '/' && festivalModalOpen}
+        onClose={() => setFestivalModalOpen(false)}
       />
       <Toast toast={toast} onDismiss={() => setToast(null)} />
     </div>

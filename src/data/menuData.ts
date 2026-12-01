@@ -289,6 +289,7 @@ export const menuItems: MenuItem[] = [
     label: 'Especialidad',
     icon: Beef,
     tone: 'ember',
+    image: '/images/menu/carnes/ojo-de-bife/image.jpg',
     featured: true,
   },
 
@@ -585,6 +586,7 @@ export const menuItems: MenuItem[] = [
     label: 'Clásica',
     icon: Sandwich,
     tone: 'ember',
+    image: '/images/menu/hamburguesas/hamburguesa-sencilla/image.jpg',
     featured: true,
   },
 
@@ -598,6 +600,7 @@ export const menuItems: MenuItem[] = [
     label: 'Especial',
     icon: Sandwich,
     tone: 'ember',
+    image: '/images/menu/hamburguesas/hamburguesa-gaucha/image.jpg',
   },
 
   {
@@ -610,6 +613,7 @@ export const menuItems: MenuItem[] = [
     label: 'Especialidad',
     icon: Sandwich,
     tone: 'ember',
+    image: '/images/menu/hamburguesas/hamburguesa-krakatoa/image.jpg',
     featured: true,
   },
 
@@ -623,18 +627,20 @@ export const menuItems: MenuItem[] = [
     label: 'Especialidad',
     icon: Sandwich,
     tone: 'ember',
+    image: '/images/menu/hamburguesas/champi-queso/image.jpg',
   },
 
   {
     id: 'hot-chicken',
     name: 'Hot Chicken',
     description:
-      'Muslo de pollo apanado, lechuga, queso doble crema, pan Brioche, coleslaw, salsa de la casa y miel picante. Acompañada con papas a la francesa.',
-    price: 26000,
+      'Pan Brioche, lechuga, muslo de pollo apanado, miel de tamarindo picante, queso campesino y coleslaw.',
+    price: 22000,
     category: 'Hamburguesas',
-    label: 'Picante',
+    label: 'Pollo Fest',
     icon: Sandwich,
     tone: 'ember',
+    image: '/images/menu/hamburguesas/hot-chicken/image.jpg',
     featured: true,
   },
 
@@ -649,6 +655,7 @@ export const menuItems: MenuItem[] = [
       'Pan baguette, trozos de ojo de bife (res), cebolla grille, champiñones y queso. Acompañado con papas a la francesa.',
     price: 28000,
     category: 'Sandwiches',
+    image: '/images/menu/sandwiches/sandwich-philadelphia-steak/image.jpg',
     label: 'Especialidad',
     icon: Sandwich,
     tone: 'ember',
@@ -661,6 +668,7 @@ export const menuItems: MenuItem[] = [
       'Pan baguette, pollo, champiñón, queso y salsa de la casa. Acompañado con papas a la francesa.',
     price: 22000,
     category: 'Sandwiches',
+    image: '/images/menu/sandwiches/sandwich-krakatoa/image.jpg',
     label: 'Pollo',
     icon: Sandwich,
     tone: 'ember',
@@ -673,6 +681,7 @@ export const menuItems: MenuItem[] = [
       'Pan baguette, pollo, champiñón, carne de hamburguesa, cebolla grille, queso y salsa de la casa. Acompañado con papas a la francesa.',
     price: 26000,
     category: 'Sandwiches',
+    image: '/images/menu/sandwiches/sandwich-colombia/image.jpg',
     label: 'Especial',
     icon: Sandwich,
     tone: 'ember',
@@ -692,6 +701,7 @@ export const menuItems: MenuItem[] = [
     label: 'Con chorizo',
     icon: Dog,
     tone: 'ember',
+    image: '/images/menu/perros/choriperro-gaucho/image.jpg',
   },
 
   {
@@ -701,6 +711,7 @@ export const menuItems: MenuItem[] = [
       'Pan, salchicha americana, mermelada de tocineta, queso campesino y doble crema, ripio de papa y salsa de la casa. Acompañado con papas a la francesa.',
     price: 20000,
     category: 'Perros',
+    image: '/images/menu/perros/perro-krakatoa/image.jpg',
     label: 'Especial',
     icon: Dog,
     tone: 'ember',
