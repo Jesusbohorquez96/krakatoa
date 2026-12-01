@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation, useNavigate } from 'react-ro
 import { type CartItem, type SavedOrder } from '@/types';
 import { useCart } from '@/hooks/useCart';
 import { useOrderForm } from '@/hooks/useOrderForm';
+import { saveOrder } from '@/data/ordersData';
 
 // Layout Components
 import { Header } from '@/components/Header';
@@ -14,6 +15,7 @@ import { FestivalModal } from '@/components/FestivalModal';
 // Pages
 import { Home } from '@/pages/Home';
 import { Menu } from '@/pages/Menu';
+import { Orders } from '@/pages/Orders';
 
 // Feature Components (Micro-frontends)
 import { CartPanel, NoteModal } from '@/features/Cart';
@@ -136,10 +138,26 @@ function AppContent() {
     navigate(-2);
   };
 
+  const handleSendOrder = () => {
+    if (!savedOrder) return;
+
+    const result = saveOrder(savedOrder.order);
+    if (!result.success) {
+      setToast({ message: 'No pudimos guardar este pedido en el historial local.' });
+    }
+
+    clearCart();
+    setSavedOrder(null);
+  };
+
   return (
     <div className={cartCount > 0 ? 'app-shell has-cart' : 'app-shell'}>
       {/* Header */}
-      <Header cartCount={cartCount} onCartClick={handleOpenCart} />
+      <Header
+        cartCount={cartCount}
+        onCartClick={handleOpenCart}
+        tableNumber={tableNumber}
+      />
 
       {/* Main Content */}
       <main>
@@ -154,6 +172,7 @@ function AppContent() {
             }
           />
           <Route path="/menu" element={<Menu cart={cart} onAddToCart={addToCart} />} />
+          <Route path="/pedidos" element={<Orders />} />
         </Routes>
       </main>
 
@@ -195,11 +214,14 @@ function AppContent() {
         setNotes={setNotes}
         onClose={handleCloseCheckout}
         onSuccess={handleCheckoutSuccess}
-        onClearCart={clearCart}
       />
 
       {/* Success Panel */}
-      <SuccessPanel savedOrder={savedOrder} onClose={() => setSavedOrder(null)} />
+      <SuccessPanel
+        savedOrder={savedOrder}
+        onClose={() => setSavedOrder(null)}
+        onSend={handleSendOrder}
+      />
 
       <NoteModal
         item={noteItem}

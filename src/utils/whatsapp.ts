@@ -2,7 +2,6 @@ import { type CartItem, type OrderType } from '@/types';
 import { formatPrice } from './currency';
 
 type WhatsAppMessageParams = {
-  reference: string;
   orderType: OrderType;
   tableNumber: string;
   customerName: string;
@@ -15,7 +14,6 @@ type WhatsAppMessageParams = {
 
 export function generateWhatsAppMessage(params: WhatsAppMessageParams): string {
   const {
-    reference,
     orderType,
     tableNumber,
     customerName,
@@ -27,22 +25,19 @@ export function generateWhatsAppMessage(params: WhatsAppMessageParams): string {
   } = params;
 
   const message = [
-    `Hola Krakatoa, quiero hacer el pedido ${reference}.`,
-    `Tipo: ${orderType === 'mesa' ? `Mesa ${tableNumber}` : 'Domicilio'}.`,
-    `Cliente: ${customerName.trim()}.`,
-    orderType === 'domicilio' ? `Teléfono: ${customerPhone.trim()}.` : '',
-    orderType === 'domicilio' ? `Dirección: ${address.trim()}.` : '',
+    `Hola Krakatoa, mi nombre es ${customerName.trim()}.`,
+    orderType === 'mesa' ? `Estoy en la mesa ${tableNumber}.` : '',
+    orderType === 'domicilio' ? `Mi teléfono es ${customerPhone.trim()}.` : '',
+    orderType === 'domicilio' ? `Mi dirección es ${address.trim()}.` : '',
     '',
-    'Pedido:',
+    'Quiero hacer el siguiente pedido:',
     ...cart.map((item) => `${item.quantity} x ${item.name} — ${formatPrice(item.price * item.quantity)}`),
     '',
     `Total: ${formatPrice(cartTotal)}.`,
-    notes.trim() ? `Notas: ${notes.trim()}.` : '',
+    notes.trim() ? `Notas para la cocina: ${notes.trim()}` : '',
+    '',
+    'Quedo atento(a) a tu confirmación. Muchas gracias.',
   ].filter(Boolean).join('\n');
 
   return `https://wa.me/573208561344?text=${encodeURIComponent(message)}`;
-}
-
-export function generateOrderReference(): string {
-  return `KRA-${String(Date.now()).slice(-6)}`;
 }

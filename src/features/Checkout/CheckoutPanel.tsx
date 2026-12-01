@@ -2,11 +2,7 @@ import { type FormEvent, useState } from 'react';
 import { ArrowRight, CircleAlert, QrCode, X } from 'lucide-react';
 import { type CartItem, type OrderType, type SavedOrder } from '@/types';
 import { formatPrice } from '@/utils/currency';
-import { saveOrder } from '@/data/ordersData';
-import {
-  generateOrderReference,
-  generateWhatsAppMessage,
-} from '@/utils/whatsapp';
+import { generateWhatsAppMessage } from '@/utils/whatsapp';
 import { CheckoutForm } from './CheckoutForm';
 
 type CheckoutPanelProps = {
@@ -25,7 +21,6 @@ type CheckoutPanelProps = {
   setNotes: (value: string) => void;
   onClose: () => void;
   onSuccess: (order: SavedOrder) => void;
-  onClearCart: () => void;
 };
 
 export function CheckoutPanel({
@@ -44,14 +39,12 @@ export function CheckoutPanel({
   setNotes,
   onClose,
   onSuccess,
-  onClearCart,
 }: CheckoutPanelProps) {
-  const [isSaving, setIsSaving] = useState(false);
   const [formError, setFormError] = useState('');
 
   if (!isOpen) return null;
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setFormError('');
 
@@ -64,10 +57,7 @@ export function CheckoutPanel({
       return;
     }
 
-    setIsSaving(true);
-    const reference = generateOrderReference();
-
-    const result = await saveOrder({
+    const order = {
       order_kind: orderType,
       table_number: orderType === 'mesa' ? Number(tableNumber) : null,
       customer_name: customerName.trim(),
@@ -81,19 +71,9 @@ export function CheckoutPanel({
         quantity: item.quantity,
       })),
       total: cartTotal,
-    });
-
-    setIsSaving(false);
-
-    if (!result.success) {
-      setFormError(
-        result.error || 'No pudimos guardar el pedido. Inténtalo de nuevo.'
-      );
-      return;
-    }
+    };
 
     const whatsappUrl = generateWhatsAppMessage({
-      reference,
       orderType,
       tableNumber,
       customerName,
@@ -104,14 +84,13 @@ export function CheckoutPanel({
       notes,
     });
 
-    onSuccess({ reference, whatsappUrl });
-    onClearCart();
+    onSuccess({ whatsappUrl, order });
   };
 
   return (
     <div
       className="overlay checkout-overlay"
-      onClick={() => !isSaving && onClose()}
+      onClick={onClose}
     >
       <section className="checkout-panel" onClick={(e) => e.stopPropagation()}>
         <div className="panel-header">
@@ -169,15 +148,8 @@ export function CheckoutPanel({
             className="button button-primary full-width"
             type="submit"
             form="checkout-form"
-            disabled={isSaving}
           >
-            {isSaving ? (
-              'Guardando pedido...'
-            ) : (
-              <>
-                Guardar pedido y abrir WhatsApp <ArrowRight size={17} />
-              </>
-            )}
+            Preparar pedido <ArrowRight size={17} />
           </button>
           <p className="privacy-note">
             Tu información solo se usará para preparar y entregar este pedido.

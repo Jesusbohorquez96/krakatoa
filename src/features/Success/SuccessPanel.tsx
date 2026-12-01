@@ -4,9 +4,10 @@ import { type SavedOrder } from '@/types';
 type SuccessPanelProps = {
   savedOrder: SavedOrder | null;
   onClose: () => void;
+  onSend: () => void;
 };
 
-export function SuccessPanel({ savedOrder, onClose }: SuccessPanelProps) {
+export function SuccessPanel({ savedOrder, onClose, onSend }: SuccessPanelProps) {
   if (!savedOrder) return null;
 
   return (
@@ -15,19 +16,20 @@ export function SuccessPanel({ savedOrder, onClose }: SuccessPanelProps) {
         <div className="success-icon">
           <Check size={28} />
         </div>
-        <span className="panel-kicker">PEDIDO RECIBIDO</span>
-        <h2>El fuego ya está encendido.</h2>
+        <span className="panel-kicker">PEDIDO LISTO PARA ENVIAR</span>
+        <h2>Tu pedido ya está listo.</h2>
         <p>
-          Tu pedido <strong>{savedOrder.reference}</strong> quedó guardado.
-          Ahora envíanos el detalle por WhatsApp para confirmarlo.
+          Puedes seguir viendo el menú y agregar más productos. Al enviarlo por
+          WhatsApp, quedará guardado en el historial de este dispositivo.
         </p>
         <a
           className="button button-primary full-width"
           href={savedOrder.whatsappUrl}
           target="_blank"
           rel="noreferrer"
+          onClick={onSend}
         >
-          Abrir WhatsApp <ArrowRight size={17} />
+          Enviar por WhatsApp <ArrowRight size={17} />
         </a>
         <button className="button button-ghost full-width" onClick={onClose}>
           Seguir viendo el menú

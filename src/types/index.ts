@@ -55,7 +55,9 @@ export type Order = {
   created_at: string;
 };
 
+export type PendingOrder = Omit<Order, 'id' | 'created_at'>;
+
 export type SavedOrder = {
-  reference: string;
   whatsappUrl: string;
+  order: PendingOrder;
 };

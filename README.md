@@ -95,16 +95,21 @@ whatsappUrl: `https://wa.me/NUMERO?text=${encodeURIComponent(orderMessage)}`
 
 ## Mesas y QR
 
-Los clientes pueden escanear QR en las mesas. El link debe ser:
+Los clientes pueden escanear QR en las mesas. El QR usa un token Base64, por
+ejemplo, para la mesa 1:
 ```
-https://tudominio.com/?mesa=1
+https://krakatoa.rest/?m=a3Jha2F0b2E6bWVzYTox
 ```
 
-Usa el mismo formato para cada mesa, cambiando el número: `?mesa=3`,
-`?mesa=5`, `?mesa=6`, etc. El QR identifica la mesa de forma automática:
+Al escanearlo, la aplicación identifica y guarda la mesa durante dos horas y
+media; enseguida elimina el token de la URL y deja visible solo
+`https://krakatoa.rest/`. Si el cliente escanea otro QR, la nueva mesa reemplaza
+la anterior y el periodo vuelve a comenzar.
 
-- Con `mesa=N`, el pedido se registra para esa mesa y solo solicita nombre y nota.
-- Sin el parámetro `mesa`, el flujo se trata como domicilio y solicita dirección y teléfono.
+El QR identifica la mesa de forma automática:
+
+- Con un token de mesa válido, el pedido se registra para esa mesa y solo solicita nombre y nota.
+- Sin una sesión de mesa activa, el flujo se trata como domicilio y solicita dirección y teléfono.
 
 ## Producción
 
@@ -123,6 +128,6 @@ SEO, las tarjetas para compartir y el esquema de restaurante están configurados
 en `index.html`; el logo para compartir está en `public/krakatoa-logo.png`.
 
 Después de desplegar, registra el dominio en Google Search Console y solicita
-la indexación de `https://krakatoa.rest/`. Para los QR de las mesas usa, por
-ejemplo, `https://krakatoa.rest/?mesa=3`.
+la indexación de `https://krakatoa.rest/`. Usa el PDF actualizado de QR para
+las mesas; los enlaces codificados se generan con el parámetro `m`.
 # krakatoa

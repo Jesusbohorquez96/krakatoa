@@ -76,6 +76,9 @@ export function CheckoutForm({
           rows={2}
         />
       </label>
+      <p className="local-details-note">
+        Guardamos nombre, teléfono y dirección solo en este dispositivo. Las notas no se guardan.
+      </p>
     </form>
   );
 }
